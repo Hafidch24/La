@@ -1,0 +1,558 @@
+    /* أنماط CSS ستكون هنا */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0095f6;
+            --secondary-color: #385185;
+            --text-dark: #262626;
+            --text-gray: #8e8e8e;
+            --border-color: #dbdbdb;
+            --bg-light: #fafafa;
+            --bg-white: #ffffff;
+            --story-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --like-color: #ed4956;
+            --reels-bg: #000;
+            --navbar-height: 60px;
+            --bottom-nav-height: 60px;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: var(--bottom-nav-height);
+        }
+        
+        /* شريط التنقل العلوي */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            height: var(--navbar-height);
+        }
+        
+        .logo {
+            font-family: 'Billabong', cursive;
+            font-size: 28px;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 22px;
+            color: var(--text-dark);
+        }
+        
+        .nav-icons i {
+            cursor: pointer;
+        }
+        
+        /* قسم القصص */
+        .stories-container {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 8px;
+            margin: calc(var(--navbar-height) + 10px) 0 16px;
+            display: flex;
+            overflow-x: auto;
+            gap: 16px;
+            scrollbar-width: none;
+        }
+        
+        .stories-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            min-width: 70px;
+        }
+        
+        .story-avatar {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            padding: 3px;
+            background: var(--story-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .story-avatar img {
+            width: 92%;
+            height: 92%;
+            border-radius: 50%;
+            border: 2px solid var(--bg-white);
+            object-fit: cover;
+        }
+        
+        .story-username {
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            max-width: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* قسم المنشورات */
+        .posts-container {
+            max-width: 614px;
+            margin: 0 auto;
+        }
+        
+        .post {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+        }
+        
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .post-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+        
+        .post-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-more {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        .post-image {
+            width: 100%;
+            max-height: 600px;
+            overflow: hidden;
+        }
+        
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+        }
+        
+        .post-actions-left {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .post-action {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: transform 0.2s;
+        }
+        
+        .post-action:hover {
+            transform: scale(1.1);
+        }
+        
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .post-caption {
+            padding: 0 16px;
+            font-size: 14px;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+        
+        .post-caption span {
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .post-comments {
+            padding: 0 16px;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        
+        .post-time {
+            padding: 0 16px 10px;
+            color: var(--text-gray);
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .post-add-comment {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .comment-input {
+            border: none;
+            outline: none;
+            width: 90%;
+            font-size: 14px;
+            background: transparent;
+        }
+        
+        .post-button {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.4;
+        }
+        
+        .post-button.active {
+            opacity: 1;
+        }
+        
+        /* أنماط الفيديوهات */
+        .reels-page {
+            background-color: var(--reels-bg);
+            color: var(--bg-white);
+            padding-bottom: 0;
+        }
+        
+        .reels-page .navbar {
+            background-color: transparent;
+            border-bottom: none;
+        }
+        
+        .reels-page .bottom-nav {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-top: none;
+        }
+        
+        .reels-page .nav-icon {
+            color: white;
+        }
+        
+        .reels-page .logo {
+            color: white;
+        }
+        
+        .reels-container {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .reel {
+            height: calc(100vh - var(--navbar-height) - var(--bottom-nav-height));
+            margin-bottom: 2px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .reel-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .like-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            color: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        @keyframes likeEffect {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        
+        .video-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 100;
+        }
+        
+        .video-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--bg-white);
+            transition: width 0.1s linear;
+        }
+        
+        .reel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .reel-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: absolute;
+            right: 16px;
+            bottom: 100px;
+        }
+        
+        .reel-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .reel-action i {
+            font-size: 24px;
+            margin-bottom: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reel-avatar {
+            display: inline-flex;
+            border-radius: 50%;
+            padding: 2px;
+            background: var(--story-gradient);
+        }
+        
+        .reel-avatar img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #000;
+        }
+        
+        .reel-info {
+            flex: 1;
+            padding-right: 70px;
+        }
+        
+        .reel-username {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .reel-caption {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .reel-tags {
+            color: #4da6ff;
+            margin-bottom: 8px;
+        }
+        
+        .reel-audio {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            height: var(--bottom-nav-height);
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .nav-icon.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .user-avatar-small {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .user-avatar-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* شريط البحث */
+        .search-container {
+            position: relative;
+            width: 200px;
+        }
+        
+        .search-input {
+            width: 100%;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            padding: 0 36px 0 12px;
+            font-size: 14px;
+            background: rgba(239, 239, 239, 0.8);
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+        
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+        
+        /* تأثيرات تفاعلية */
+        .post-action.liked {
+            color: var(--like-color);
+            animation: likeEffect 0.6s ease;
+        }
+        
+        .story-viewed .story-avatar {
+            background: #c7c7c7;
+        }
+        
+        .reels-page .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .reels-page .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .reels-page .search-icon {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* خط خاص لشعار Instagram */
+        @font-face {
+            font-family: 'Billabong';
+            src: url('https://cdn.rawgit.com/milktronics/beaglegr.am/master/public/fonts/billabong-webfont.ttf') format('truetype');
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .stories-container {
+                margin-top: calc(var(--navbar-height) + 5px);
+            }
+            
+            .post-image {
+                max-height: 500px;
+            }
+            
+            .reel {
+                height: calc(100vh - var(--navbar-height) - var(--bottom-nav-height));
+            }
+            
+            .search-container {
+                width: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .search-container {
+                width: 120px;
+            }
+            
+            .nav-icons {
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+        }
